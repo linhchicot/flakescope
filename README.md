@@ -17,8 +17,8 @@ python3 -m flakescope --fail-on-flaky 'reports/*.xml'   # CI gate
 ## Demo output
 ```
 FlakeScope: 3 flaky / 6 tests across 10 run files
-False alarms: 9  Estimated waste: $213.83
-[2.41] suite::test_checkout_timeout  pass=6 fail=4 flips=7 fail_rate=40%
+False alarms: 9  Estimated waste: $213.81
+[3.36] suite::test_checkout_timeout  pass=6 fail=4 flips=4 fail_rate=40%
 ```
 
 ## Why
