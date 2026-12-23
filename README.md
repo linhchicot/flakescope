@@ -80,8 +80,9 @@ Exit codes:
 - Each false alarm ≈ 15–23 min investigation ≈ $19–29 at $75/h
 
 ## Pricing idea
-Free CLI (this). Paid: GitHub App that comments flaky suspects on PRs,
-tracks quarantine expiry, $9/dev/month. Done-for-you flake audit: $149.
+Free CLI (this). Planned (not yet available): GitHub App that comments
+flaky suspects on PRs, tracks quarantine expiry, $9/dev/month.
+Done-for-you flake audit: $149 — https://chicotlinh.gumroad.com/l/flakescope-audit
 
 ## Tests
 ```bash
