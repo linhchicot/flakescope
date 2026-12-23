@@ -8,8 +8,19 @@ estimates what false alarms cost you, and gives you a quarantine list.
 **Local only. No upload, no account, zero dependencies (Python 3.9+ stdlib).**
 
 ## Quick start
+
+Clone and run the demo — there is no install step (Python 3.9+
+stdlib only, zero dependencies):
+
 ```bash
+git clone https://github.com/linhchicot/flakescope.git
+cd flakescope
 python3 -m flakescope 'demo/run-*.xml'
+```
+
+Then point it at your own JUnit reports:
+
+```bash
 python3 -m flakescope --json 'reports/*.xml' > flakes.json
 python3 -m flakescope --fail-on-flaky 'reports/*.xml'   # CI gate
 ```
