@@ -45,8 +45,13 @@ def analyze(paths):
     stats={}
     files=[]
     for p in paths:
-        files.extend(sorted(glob.glob(p,recursive=True)) if any(c in p for c in "*?[") else [p])
-    files=[f for f in files if os.path.isfile(f)]
+        matched=sorted(glob.glob(p,recursive=True)) if any(c in p for c in "*?[") else ([p] if os.path.isfile(p) else [])
+        matched=[f for f in matched if os.path.isfile(f)]
+        if not matched:
+            raise FileNotFoundError(f"no report files matched: {p!r}")
+        files.extend(matched)
+    if not files:
+        raise FileNotFoundError("no report files matched")
     for f in files:
         for name,status,dur,msg in parse_junit(f):
             s=stats.setdefault(name,TestStat(name))
